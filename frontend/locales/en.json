@@ -1,0 +1,378 @@
+{
+  "app": {
+    "name": "Daily Tracker Pro",
+    "tagline": "Team work, simplified"
+  },
+  "nav": {
+    "controlCenter": "Control Center",
+    "teamTracker": "Team Tracker",
+    "dailyTracker": "Daily Tracker",
+    "chatAssistant": "Chat Assistant",
+    "analytics": "Analytics",
+    "adminDashboard": "System Control Panel",
+    "adminUsers": "Users",
+    "adminDepartments": "Departments",
+    "adminRoles": "Roles",
+    "adminAiConfig": "AI Config"
+  },
+  "dashboard": {
+    "title": "Control Center",
+    "subtitle": "Your work, tasks, and insights in one place."
+  },
+  "manager": {
+    "page": {
+      "title": "Team Tracker",
+      "subtitle": "Review team trackers, summaries, and approvals."
+    },
+    "sections": {
+      "teamTrackers": "Team trackers",
+      "review": "Review"
+    },
+    "dashboard": {
+      "title": "Team control center",
+      "subtitle": "Hierarchy-first view with quick task assignment.",
+      "loading": "Loading...",
+      "cards": {
+        "teamMembers": "Team members",
+        "trackersToday": "Trackers today",
+        "hierarchyDepth": "Hierarchy depth",
+        "avgProductivity": "Avg productivity"
+      },
+      "hierarchy": {
+        "title": "Team hierarchy",
+        "subtitle": "Expand to explore your org tree",
+        "buttonWithDept": "Department filter",
+        "buttonNoDept": "No filter",
+        "allDepartments": "All departments",
+        "noHierarchy": "No hierarchy found."
+      },
+      "assign": {
+        "title": "Assign task",
+        "subtitle": "Pick a teammate and set a clear next step",
+        "selectPlaceholder": "Select team member…",
+        "taskTitle": "Task title",
+        "taskDescription": "Task description (optional)",
+        "assignButton": "Assign",
+        "success": "Task assigned successfully",
+        "error": "Failed to assign task"
+      },
+      "alerts": {
+        "title": "Alerts",
+        "subtitle": "Proactive signals from rule-based tracking",
+        "none": "No active alerts."
+      }
+    },
+    "teamTrackerList": {
+      "error": "Failed to load trackers. Try again.",
+      "empty": "No team trackers to review yet.",
+      "reviewButton": "Review",
+      "completedLabel": "Completed"
+    },
+    "reviewPanel": {
+      "emptyTitle": "Select a tracker from the list to review.",
+      "loadError": "Failed to load tracker. Try again.",
+      "heading": "Review tracker",
+      "subtitle": "Convert feedback into actionable tasks.",
+      "author": "Author",
+      "date": "Date",
+      "aiSummary": "AI summary",
+      "reviews": "Reviews",
+      "convertButton": "Convert to Task",
+      "modalTitle": "Convert comment to task",
+      "modalSubtitle": "This will create an OPEN task linked to this tracker.",
+      "commentLabel": "Comment",
+      "commentPlaceholder": "Write the action you want the employee to take…",
+      "assignToLabel": "Assign to",
+      "dueDateLabel": "Due date (optional)",
+      "cancel": "Cancel",
+      "create": "Create task",
+      "creating": "Creating…",
+      "createSuccess": "Task created from comment",
+      "createError": "Failed to create task"
+    }
+  },
+  "admin": {
+    "home": {
+      "title": "System Control Panel",
+      "subtitle": "Users, structure, and AI behavior.",
+      "cards": {
+        "usersTitle": "Users",
+        "usersSubtitle": "Roles, managers, password resets",
+        "rolesTitle": "Roles",
+        "rolesSubtitle": "Role definitions and permissions",
+        "departmentsTitle": "Departments",
+        "departmentsSubtitle": "Create and assign departments",
+        "aiTitle": "AI Config",
+        "aiSubtitle": "Questions, template, tone"
+      }
+    },
+    "users": {
+      "title": "Users",
+      "subtitle": "Manage roles, managers, and passwords.",
+      "headerTitle": "User management",
+      "headerSubtitle": "Assign roles, reporting manager, and department.",
+      "createUser": "Create user",
+      "loading": "Loading…",
+      "table": {
+        "name": "Name",
+        "email": "Email",
+        "role": "Role",
+        "manager": "Manager",
+        "department": "Department",
+        "actions": "Actions",
+        "none": "(none)",
+        "noUsers": "No users found."
+      },
+      "reset": {
+        "button": "Reset Password",
+        "title": "Reset password",
+        "newPasswordLabel": "New password",
+        "newPasswordPlaceholder": "Enter a new password…",
+        "passwordHint": "Password must be at least 6 characters.",
+        "cancel": "Cancel",
+        "confirm": "Confirm reset",
+        "resetting": "Resetting…",
+        "success": "Password reset successfully",
+        "error": "Failed to reset password"
+      }
+    },
+    "createUser": {
+      "title": "Create user",
+      "subtitle": "Add a user with role, department, and manager.",
+      "cardTitle": "User details",
+      "cardSubtitle": "Fill in the user profile fields.",
+      "fields": {
+        "name": "Name *",
+        "namePlaceholder": "Full name",
+        "email": "Email *",
+        "emailPlaceholder": "email@example.com",
+        "password": "Password *",
+        "passwordPlaceholder": "At least 6 characters",
+        "role": "Role *",
+        "department": "Department",
+        "departmentNone": "(none)",
+        "manager": "Manager",
+        "managerNone": "(none)"
+      },
+      "roleHints": {
+        "employee": "Manager is recommended for employees.",
+        "manager": "Managers can be top-level (no manager)."
+      },
+      "buttons": {
+        "cancel": "Cancel",
+        "create": "Create user",
+        "creating": "Creating…"
+      },
+      "errors": {
+        "required": "Name, email, and password are required.",
+        "generic": "Failed to create user"
+      },
+      "success": "User created successfully"
+    },
+    "departments": {
+      "title": "Departments",
+      "subtitle": "Create departments and assign users.",
+      "headerTitle": "Department management",
+      "headerSubtitle": "Group users by department for reporting.",
+      "loading": "Loading…",
+      "newPlaceholder": "New department name",
+      "create": "Create",
+      "unassigned": "Unassigned",
+      "none": "(none)"
+    },
+    "roles": {
+      "title": "Roles",
+      "subtitle": "Manage roles and the permissions they grant.",
+      "headerTitle": "Role management",
+      "headerSubtitle": "Create roles and toggle permissions.",
+      "loading": "Loading…",
+      "newPlaceholder": "New role name (e.g. Team Lead)",
+      "createRole": "Create role",
+      "table": {
+        "role": "Role",
+        "slug": "Slug",
+        "permissions": "Permissions",
+        "noRoles": "No roles defined yet."
+      },
+      "toasts": {
+        "created": "Role created",
+        "createError": "Failed to create role",
+        "updatedPerms": "Role permissions updated",
+        "updatePermsError": "Failed to update permissions"
+      }
+    },
+    "aiConfig": {
+      "title": "AI Config",
+      "subtitle": "Control tracker structure and AI behavior.",
+      "questionsHeaderTitle": "Tracker questions",
+      "questionsHeaderSubtitle": "Define the questions employees answer each day.",
+      "newQuestionEnPlaceholder": "Question (English)…",
+      "newQuestionHiPlaceholder": "प्रश्न (हिंदी)…",
+      "add": "Add",
+      "deleteConfirm": "Are you sure you want to delete this question?",
+      "noQuestions": "No questions yet.",
+      "templateHeaderTitle": "Tracker template",
+      "templateHeaderSubtitle": "How answers are formatted into a tracker entry.",
+      "templateSave": "Save",
+      "templatePlaceholder": "Completed:\\n{{q1}}\\n\\nBlockers:\\n{{q2}}\\n\\nTime Spent:\\n{{q3}}\\n\\nNext Plan:\\n{{q4}}",
+      "behaviorHeaderTitle": "Basic AI behavior",
+      "behaviorHeaderSubtitle": "Adjust tone and summary style.",
+      "behaviorSave": "Save",
+      "toneLabel": "Tone",
+      "summaryStyleLabel": "Summary style",
+      "toneOptions": {
+        "formal": "formal",
+        "informal": "informal"
+      },
+      "summaryStyleOptions": {
+        "concise": "concise",
+        "detailed": "detailed",
+        "bullet": "bullet"
+      }
+    }
+  },
+  "tracker": {
+    "pageTitle": "Daily Tracker",
+    "pageSubtitle": "Submit your daily updates and view your tracker history.",
+    "submit": "Submit daily update",
+    "loadError": "Failed to load trackers."
+  },
+  "login": {
+    "title": "Login",
+    "email": "Email",
+    "password": "Password",
+    "demoAdmin": "Use admin demo",
+    "demoManager": "Use manager demo",
+    "demoEmployee": "Use employee demo",
+    "signingIn": "Signing in...",
+    "signIn": "Sign in",
+    "loginFailed": "Login failed"
+  },
+  "common": {
+    "loading": "Loading…",
+    "close": "Close",
+    "send": "Send",
+    "unnamed": "Unnamed"
+  },
+  "employee": {
+    "dashboard": {
+      "title": "Work control center",
+      "subtitle": "Your trackers, tasks, and AI insights in one place.",
+      "ellipsis": "…",
+      "totalTrackers": "Total trackers",
+      "latestSubmissions": "Your latest submissions",
+      "productivity": "Productivity",
+      "fromRules": "From rule-based analysis",
+      "prodLow": "Low",
+      "prodMedium": "Medium",
+      "prodHigh": "High",
+      "tasksPending": "Tasks pending",
+      "pending": "Pending",
+      "clear": "Clear",
+      "assignedToYou": "Assigned to you",
+      "alertsTitle": "Alerts",
+      "alertsSubtitle": "What to fix today",
+      "noAlerts": "No active alerts.",
+      "quickTitle": "Quick actions",
+      "quickSubtitle": "Fast shortcuts for daily updates",
+      "addTracker": "Add Tracker",
+      "transcribing": "Transcribing…",
+      "voiceQueued": "Voice queued",
+      "speakTracker": "Speak Tracker",
+      "askAI": "Ask AI",
+      "voiceError": "Voice upload failed. Try again.",
+      "aiInsightsTitle": "AI insights",
+      "aiInsightsSubtitle": "Highlights from your latest tracker",
+      "submitForInsights": "Submit a tracker to unlock AI insights.",
+      "noAiReport": "No AI report yet.",
+      "blockers": "Blockers",
+      "suggestions": "Suggestions",
+      "suggestionNoBlocker": "Keep momentum: log blockers early and batch small tasks.",
+      "suggestionB1": "Pick the top blocker and ask for help early.",
+      "suggestionB2": "Add a short action item for each blocker.",
+      "myTasksTitle": "My tasks",
+      "myTasksSubtitle": "What you need to get done",
+      "noTasks": "No tasks assigned yet.",
+      "assignedBy": "Assigned by",
+      "viewTracker": "View Tracker",
+      "statusOpen": "Status:",
+      "openThread": "Open Thread",
+      "recentTitle": "Recent trackers",
+      "recentSubtitle": "Latest 5 submissions",
+      "chatCardTitle": "Ask AI about your work",
+      "chatCardSubtitle": "Get feedback on blockers, goals, and next steps",
+      "chatPlaceholder": "Ask AI about your work",
+      "goToChat": "Go to chat",
+      "chatTip": "Tip: mention blockers, goals, and deadlines for better suggestions.",
+      "relatedTracker": "Related tracker"
+    },
+    "recentTrackers": {
+      "title": "Recent trackers",
+      "empty": "No trackers yet.",
+      "submitFirst": "Submit your first update →",
+      "viewAll": "View all →",
+      "openThread": "Open Thread"
+    },
+    "trackerHistory": {
+      "title": "Tracker history",
+      "empty": "No trackers yet. Submit your first update above.",
+      "showing": "Showing latest {{max}} of {{total}}"
+    },
+    "trackerForm": {
+      "loadQuestionsError": "Failed to load tracker questions.",
+      "answerAll": "Please answer all required questions.",
+      "answerRequired": "Please answer the required questions.",
+      "minWords": "Please enter at least a few words.",
+      "yourManager": "your manager",
+      "alreadySubmitted": "Already submitted with {{manager}}",
+      "submittedOk": "Tracker submitted successfully",
+      "submitFailed": "Failed to submit. Try again.",
+      "submitDailyWork": "Submit daily work",
+      "questionsTitle": "Tracker questions",
+      "questionsHint": "Answer one by one. Press Next to continue.",
+      "questionOf": "Question {{current}} of {{total}}",
+      "back": "Back",
+      "next": "Next",
+      "required": "Required",
+      "tipKeys": "Tip: Enter = next for number input. Ctrl/Cmd+Enter = next for text.",
+      "preview": "Preview",
+      "noQuestionsTitle": "No tracker questions configured",
+      "noQuestionsHint": "Ask an admin to add questions in",
+      "aiConfig": "AI Config",
+      "attachments": "Attachments (optional)",
+      "chooseFiles": "Choose files",
+      "sharing": "Sharing",
+      "sharingHint": "Your manager will always see your trackers. You can also share with specific people below.",
+      "shareWith": "Share with specific people",
+      "selectPeople": "Select people to share with…",
+      "selectedCount": "{{count}} selected",
+      "managerAlways": "Immediate manager (always shared)",
+      "noUsersFound": "No users found.",
+      "submitting": "Submitting…",
+      "completeToSubmit": "Complete questions to submit",
+      "answerRequiredBtn": "Answer required questions"
+    },
+    "chat": {
+      "pageTitle": "AI Chat",
+      "pageSubtitle": "Ask the AI assistant about your work history, productivity, and blockers.",
+      "emptyHint": "Ask about your work history, productivity, or blockers.",
+      "thinking": "Thinking…",
+      "typeMessage": "Type a message…"
+    },
+    "analytics": {
+      "title": "Analytics",
+      "subtitle": "Productivity, submissions, and blocker detection.",
+      "loadError": "Failed to load analytics.",
+      "overview": "Productivity overview",
+      "thisMonth": "This month",
+      "mySubmissions": "My submissions",
+      "myProductivity": "My productivity",
+      "teamSubmissions": "Team submissions",
+      "blockers": "Blockers",
+      "chartNoData": "No data for the selected period",
+      "chartSubmissions": "Submissions",
+      "chartBlockers": "Blockers"
+    }
+  }
+}
+

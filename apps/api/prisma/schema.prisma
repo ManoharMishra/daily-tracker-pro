@@ -1,0 +1,444 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(uuid())
+  email        String   @unique
+  name         String?
+  passwordHash String
+  role         UserRole @default(EMPLOYEE)
+  managerId    String?
+  departmentId String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  department            Department?      @relation(fields: [departmentId], references: [id])
+  manager               User?            @relation("ManagerToEmployees", fields: [managerId], references: [id])
+  subordinates          User[]           @relation("ManagerToEmployees")
+  memberships           WorkspaceUser[]
+  assignedTasks         ProjectTask[]
+  activityLogs          ActivityLog[]
+  comments              TaskComment[]
+  reports               DailyTracker[]   @relation("authorReports")
+  trackerReviews        TrackerReview[]
+  trackerComments       TrackerComment[]
+  trackerSharesReceived TrackerShare[]
+  chatMessages          ChatMessage[]
+  notifications         Notification[]
+  tasksAssigned         Task[]           @relation("TaskAssignee")
+  tasksCreated          Task[]           @relation("TaskCreator")
+  alerts                Alert[]
+  threadMessages        ThreadMessage[]
+
+  @@index([email])
+  @@index([managerId])
+  @@index([departmentId])
+}
+
+enum UserRole {
+  EMPLOYEE
+  MANAGER
+  ADMIN
+}
+
+model Department {
+  id   String @id @default(uuid())
+  name String @unique
+
+  users User[]
+
+  @@index([name])
+}
+
+model AiQuestion {
+  id          String        @id @default(uuid())
+  question     String
+  questionEn   String       @default("")
+  questionHi   String       @default("")
+  type        AiQuestionType @default(TEXT)
+  order       Int
+  createdAt   DateTime      @default(now())
+
+  answers TrackerAnswer[]
+
+  @@index([order])
+}
+
+enum AiQuestionType {
+  TEXT
+  BLOCKER
+  NUMBER
+  NEXT
+}
+
+model TrackerTemplate {
+  id           String @id @default(uuid())
+  templateText String
+  updatedAt    DateTime @updatedAt
+}
+
+model AiConfig {
+  id           String @id @default(uuid())
+  tone         String @default("formal")
+  summaryStyle String @default("concise")
+  updatedAt    DateTime @updatedAt
+}
+
+model Workspace {
+  id        String   @id @default(uuid())
+  name      String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  projects     Project[]
+  members      WorkspaceUser[]
+  activityLogs ActivityLog[]
+
+  @@index([name])
+}
+
+model WorkspaceUser {
+  id          String   @id @default(uuid())
+  userId      String
+  workspaceId String
+  role        String   @default("member")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  user      User      @relation(fields: [userId], references: [id])
+  workspace Workspace @relation(fields: [workspaceId], references: [id])
+
+  @@unique([userId, workspaceId])
+  @@index([workspaceId])
+}
+
+model Project {
+  id          String   @id @default(uuid())
+  workspaceId String
+  name        String
+  description String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  workspace    Workspace     @relation(fields: [workspaceId], references: [id])
+  tasks        ProjectTask[]
+  activityLogs ActivityLog[]
+
+  @@index([workspaceId])
+  @@index([name])
+}
+
+model ProjectTask {
+  id          String    @id @default(uuid())
+  projectId   String
+  assigneeId  String?
+  title       String
+  description String?
+  status      String    @default("todo")
+  dueDate     DateTime?
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  project      Project       @relation(fields: [projectId], references: [id])
+  assignee     User?         @relation(fields: [assigneeId], references: [id])
+  comments     TaskComment[]
+  activityLogs ActivityLog[]
+
+  @@index([projectId])
+  @@index([assigneeId])
+  @@index([status])
+}
+
+model Task {
+  id          String    @id @default(uuid())
+  title       String
+  description String?
+  assignedTo  String
+  createdBy   String
+  trackerId   String?
+  dueDate     DateTime?
+  status      String    @default("OPEN")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  assignedToUser User @relation("TaskAssignee", fields: [assignedTo], references: [id])
+  createdByUser  User @relation("TaskCreator", fields: [createdBy], references: [id])
+  tracker        DailyTracker? @relation(fields: [trackerId], references: [id], onDelete: SetNull)
+
+  @@index([assignedTo])
+  @@index([createdBy])
+  @@index([trackerId])
+  @@index([status])
+}
+
+model TaskComment {
+  id        String   @id @default(uuid())
+  taskId    String
+  authorId  String
+  content   String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  task   ProjectTask @relation(fields: [taskId], references: [id])
+  author User        @relation(fields: [authorId], references: [id])
+
+  @@index([taskId])
+  @@index([authorId])
+}
+
+enum ThreadEntityType {
+  TRACKER
+  TASK
+}
+
+model ThreadMessage {
+  id         String           @id @default(uuid())
+  entityType ThreadEntityType
+  entityId   String
+  userId     String
+  content    String
+  createdAt  DateTime         @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([entityType, entityId, createdAt])
+  @@index([userId, createdAt])
+}
+
+model ActivityLog {
+  id          String   @id @default(uuid())
+  userId      String?
+  workspaceId String?
+  projectId   String?
+  taskId      String?
+  action      String
+  metadata    Json?
+  createdAt   DateTime @default(now())
+
+  user      User?      @relation(fields: [userId], references: [id])
+  workspace Workspace? @relation(fields: [workspaceId], references: [id])
+  project   Project?   @relation(fields: [projectId], references: [id])
+  task      ProjectTask? @relation(fields: [taskId], references: [id])
+
+  @@index([workspaceId])
+  @@index([projectId])
+  @@index([taskId])
+  @@index([userId])
+  @@index([action])
+}
+
+enum TrackerVisibility {
+  PRIVATE
+  MANAGER
+  CUSTOM
+}
+
+enum TrackerStatus {
+  PENDING_AI
+  PROCESSED
+  FAILED
+}
+
+enum ProductivityLevel {
+  HIGH
+  MEDIUM
+  LOW
+}
+
+model DailyTracker {
+  id         String            @id @default(uuid())
+  authorId   String
+  clientSubmissionId String?   @unique
+  content    String
+  visibility TrackerVisibility @default(MANAGER)
+  status     TrackerStatus     @default(PENDING_AI)
+  hasBlocker Boolean           @default(false)
+  productivityScore ProductivityLevel @default(MEDIUM)
+  timeSpent  Float?
+  date       DateTime          @default(now())
+  createdAt  DateTime          @default(now())
+  updatedAt  DateTime          @updatedAt
+
+  author   User             @relation("authorReports", fields: [authorId], references: [id])
+  comments TrackerComment[]
+  reviews  TrackerReview[]
+  shares   TrackerShare[]
+  answers  TrackerAnswer[]
+  aiReport AiReport?
+  tasks    Task[]
+
+  @@index([authorId])
+  @@index([date])
+  @@index([status])
+  @@index([visibility])
+}
+
+model Alert {
+  id        String   @id @default(uuid())
+  userId    String
+  message   String
+  type      String
+  createdAt DateTime @default(now())
+  resolved  Boolean  @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([type])
+  @@index([resolved])
+  @@index([createdAt])
+}
+
+model TrackerAnswer {
+  id         String @id @default(uuid())
+  trackerId  String
+  questionId String
+  answer     String
+
+  tracker  DailyTracker @relation(fields: [trackerId], references: [id], onDelete: Cascade)
+  question AiQuestion   @relation(fields: [questionId], references: [id], onDelete: Cascade)
+
+  @@unique([trackerId, questionId])
+  @@index([trackerId])
+  @@index([questionId])
+}
+
+model TrackerComment {
+  id        String   @id @default(uuid())
+  trackerId String
+  userId    String
+  comment   String
+  createdAt DateTime @default(now())
+
+  tracker DailyTracker @relation(fields: [trackerId], references: [id], onDelete: Cascade)
+  user    User         @relation(fields: [userId], references: [id])
+
+  @@index([trackerId])
+  @@index([userId])
+}
+
+model TrackerShare {
+  id        String   @id @default(uuid())
+  trackerId String
+  userId    String
+  createdAt DateTime @default(now())
+
+  tracker DailyTracker @relation(fields: [trackerId], references: [id], onDelete: Cascade)
+  user    User         @relation(fields: [userId], references: [id])
+
+  @@unique([trackerId, userId])
+  @@index([trackerId])
+  @@index([userId])
+}
+
+enum ReviewStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model TrackerReview {
+  id         String       @id @default(uuid())
+  trackerId  String
+  reviewerId String
+  status     ReviewStatus @default(PENDING)
+  comment    String?
+  createdAt  DateTime     @default(now())
+  updatedAt  DateTime     @updatedAt
+
+  tracker  DailyTracker @relation(fields: [trackerId], references: [id], onDelete: Cascade)
+  reviewer User         @relation(fields: [reviewerId], references: [id])
+
+  @@unique([trackerId, reviewerId])
+  @@index([trackerId])
+  @@index([reviewerId])
+  @@index([status])
+}
+
+model ChatMessage {
+  id          String   @id @default(uuid())
+  userId      String
+  role        String
+  content     String
+  contextType String?
+  createdAt   DateTime @default(now())
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+}
+
+model AiReport {
+  id             String   @id @default(uuid())
+  trackerId      String   @unique
+  summary        String
+  productivity   String
+  tasksCompleted String[]
+  blockers       String[]
+  rawJson        Json?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  tracker DailyTracker @relation(fields: [trackerId], references: [id], onDelete: Cascade)
+
+  @@index([productivity])
+}
+
+enum NotificationType {
+  TRACKER_CREATED
+  AI_ANALYSIS_COMPLETED
+  REVIEW_UPDATED
+}
+
+model Notification {
+  id        String           @id @default(uuid())
+  userId    String
+  type      NotificationType
+  title     String
+  body      String
+  readAt    DateTime?
+  createdAt DateTime         @default(now())
+  emailSent Boolean          @default(false)
+  metadata  Json?
+
+  user User @relation(fields: [userId], references: [id])
+
+  @@index([userId, createdAt])
+  @@index([type])
+}
+
+model Permission {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  mappings  RolePermission[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Role {
+  id        String   @id @default(uuid())
+  name      String   @unique
+  slug      String   @unique
+  mappings  RolePermission[]
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model RolePermission {
+  id           String      @id @default(uuid())
+  roleId       String
+  permissionId String
+
+  role       Role       @relation(fields: [roleId], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permissionId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, permissionId])
+  @@index([roleId])
+  @@index([permissionId])
+}
+

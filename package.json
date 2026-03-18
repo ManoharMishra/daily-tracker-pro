@@ -1,0 +1,12 @@
+{
+  "name": "daily-tracker-pro",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "echo Run apps separately",
+    "build": "echo Build apps"
+  }
+}

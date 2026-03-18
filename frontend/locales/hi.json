@@ -1,0 +1,378 @@
+{
+  "app": {
+    "name": "डेली ट्रैकर प्रो",
+    "tagline": "टीम वर्क, आसान बनाया"
+  },
+  "nav": {
+    "controlCenter": "कंट्रोल सेंटर",
+    "teamTracker": "टीम ट्रैकर",
+    "dailyTracker": "डेली ट्रैकर",
+    "chatAssistant": "चैट असिस्टेंट",
+    "analytics": "एनालिटिक्स",
+    "adminDashboard": "सिस्टम कंट्रोल पैनल",
+    "adminUsers": "यूज़र्स",
+    "adminDepartments": "डिपार्टमेंट्स",
+    "adminRoles": "रोल्स",
+    "adminAiConfig": "एआई कॉन्फ़िग"
+  },
+  "dashboard": {
+    "title": "कंट्रोल सेंटर",
+    "subtitle": "आपका काम, टास्क और इनसाइट्स एक जगह।"
+  },
+  "manager": {
+    "page": {
+      "title": "टीम ट्रैकर",
+      "subtitle": "टीम ट्रैकर, समरी और अप्रूवल देखें।"
+    },
+    "sections": {
+      "teamTrackers": "टीम ट्रैकर",
+      "review": "रिव्यू"
+    },
+    "dashboard": {
+      "title": "टीम कंट्रोल सेंटर",
+      "subtitle": "हायरार्की-फर्स्ट व्यू के साथ क्विक टास्क असाइनमेंट।",
+      "loading": "लोड हो रहा है...",
+      "cards": {
+        "teamMembers": "टीम मेंबर",
+        "trackersToday": "आज के ट्रैकर",
+        "hierarchyDepth": "हायरार्की डेप्थ",
+        "avgProductivity": "औसत प्रोडक्टिविटी"
+      },
+      "hierarchy": {
+        "title": "टीम हायरार्की",
+        "subtitle": "ऑर्ग ट्री को विस्तार से देखें",
+        "buttonWithDept": "डिपार्टमेंट फ़िल्टर",
+        "buttonNoDept": "कोई फ़िल्टर नहीं",
+        "allDepartments": "सभी डिपार्टमेंट",
+        "noHierarchy": "कोई हायरार्की नहीं मिली।"
+      },
+      "assign": {
+        "title": "टास्क असाइन करें",
+        "subtitle": "टीम मेंबर चुनें और अगला कदम सेट करें",
+        "selectPlaceholder": "टीम मेंबर चुनें…",
+        "taskTitle": "टास्क टाइटल",
+        "taskDescription": "टास्क डिटेल (ऑप्शनल)",
+        "assignButton": "असाइन",
+        "success": "टास्क सफलतापूर्वक असाइन हुआ",
+        "error": "टास्क असाइन नहीं हो सका"
+      },
+      "alerts": {
+        "title": "अलर्ट",
+        "subtitle": "रूल-बेस्ड ट्रैकिंग से आने वाले संकेत",
+        "none": "कोई एक्टिव अलर्ट नहीं।"
+      }
+    },
+    "teamTrackerList": {
+      "error": "ट्रैकर लोड नहीं हो सके। दोबारा कोशिश करें।",
+      "empty": "रिव्यू के लिए अभी कोई टीम ट्रैकर नहीं।",
+      "reviewButton": "रिव्यू",
+      "completedLabel": "Completed"
+    },
+    "reviewPanel": {
+      "emptyTitle": "रिव्यू के लिए लिस्ट से कोई ट्रैकर चुनें।",
+      "loadError": "ट्रैकर लोड नहीं हो सका। दोबारा कोशिश करें।",
+      "heading": "ट्रैकर रिव्यू",
+      "subtitle": "फीडबैक को एक्शन योग्य टास्क में बदलें।",
+      "author": "Author",
+      "date": "तारीख",
+      "aiSummary": "AI समरी",
+      "reviews": "रिव्यू",
+      "convertButton": "टिप्पणी से टास्क बनाएं",
+      "modalTitle": "टिप्पणी को टास्क में बदलें",
+      "modalSubtitle": "यह इस ट्रैकर से जुड़ा एक OPEN टास्क बनाएगा।",
+      "commentLabel": "टिप्पणी",
+      "commentPlaceholder": "जो एक्शन कर्मचारी से चाहते हैं, वह यहाँ लिखें…",
+      "assignToLabel": "असाइन टू",
+      "dueDateLabel": "ड्यू डेट (ऑप्शनल)",
+      "cancel": "रद्द करें",
+      "create": "टास्क बनाएं",
+      "creating": "बनाया जा रहा है…",
+      "createSuccess": "टिप्पणी से टास्क बना",
+      "createError": "टास्क नहीं बन सका"
+    }
+  },
+  "admin": {
+    "home": {
+      "title": "सिस्टम कंट्रोल पैनल",
+      "subtitle": "यूज़र्स, स्ट्रक्चर और एआई बिहेवियर।",
+      "cards": {
+        "usersTitle": "यूज़र्स",
+        "usersSubtitle": "रोल, मैनेजर, पासवर्ड रीसेट",
+        "rolesTitle": "रोल्स",
+        "rolesSubtitle": "रोल डेफिनिशन और परमिशन",
+        "departmentsTitle": "डिपार्टमेंट्स",
+        "departmentsSubtitle": "डिपार्टमेंट बनाएं और असाइन करें",
+        "aiTitle": "एआई कॉन्फ़िग",
+        "aiSubtitle": "क्वेश्चन, टेम्पलेट, टोन"
+      }
+    },
+    "users": {
+      "title": "यूज़र्स",
+      "subtitle": "रोल, मैनेजर और पासवर्ड मैनेज करें।",
+      "headerTitle": "यूज़र मैनेजमेंट",
+      "headerSubtitle": "रोल, रिपोर्टिंग मैनेजर और डिपार्टमेंट असाइन करें।",
+      "createUser": "यूज़र बनाएं",
+      "loading": "लोड हो रहा है…",
+      "table": {
+        "name": "नाम",
+        "email": "ईमेल",
+        "role": "रोल",
+        "manager": "मैनेजर",
+        "department": "डिपार्टमेंट",
+        "actions": "एक्शन",
+        "none": "(कोई नहीं)",
+        "noUsers": "कोई यूज़र नहीं मिला।"
+      },
+      "reset": {
+        "button": "पासवर्ड रीसेट",
+        "title": "पासवर्ड रीसेट",
+        "newPasswordLabel": "नया पासवर्ड",
+        "newPasswordPlaceholder": "नया पासवर्ड डालें…",
+        "passwordHint": "पासवर्ड कम से कम 6 अक्षर का होना चाहिए।",
+        "cancel": "रद्द करें",
+        "confirm": "कन्फर्म रीसेट",
+        "resetting": "रीसेट हो रहा है…",
+        "success": "पासवर्ड सफलतापूर्वक रीसेट हुआ",
+        "error": "पासवर्ड रीसेट नहीं हो सका"
+      }
+    },
+    "createUser": {
+      "title": "यूज़र बनाएं",
+      "subtitle": "रोल, डिपार्टमेंट और मैनेजर के साथ यूज़र जोड़ें।",
+      "cardTitle": "यूज़र डिटेल",
+      "cardSubtitle": "यूज़र प्रोफ़ाइल की जानकारी भरें।",
+      "fields": {
+        "name": "नाम *",
+        "namePlaceholder": "पूरा नाम",
+        "email": "ईमेल *",
+        "emailPlaceholder": "email@example.com",
+        "password": "पासवर्ड *",
+        "passwordPlaceholder": "कम से कम 6 अक्षर",
+        "role": "रोल *",
+        "department": "डिपार्टमेंट",
+        "departmentNone": "(कोई नहीं)",
+        "manager": "मैनेजर",
+        "managerNone": "(कोई नहीं)"
+      },
+      "roleHints": {
+        "employee": "कर्मचारियों के लिए मैनेजर सुझावित है।",
+        "manager": "मैनेजर टॉप लेवल (बिना मैनेजर) भी हो सकते हैं।"
+      },
+      "buttons": {
+        "cancel": "रद्द करें",
+        "create": "यूज़र बनाएं",
+        "creating": "बनाया जा रहा है…"
+      },
+      "errors": {
+        "required": "नाम, ईमेल और पासवर्ड ज़रूरी हैं।",
+        "generic": "यूज़र नहीं बन पाया"
+      },
+      "success": "यूज़र सफलतापूर्वक बना"
+    },
+    "departments": {
+      "title": "डिपार्टमेंट्स",
+      "subtitle": "डिपार्टमेंट बनाएं और यूज़र्स असाइन करें।",
+      "headerTitle": "डिपार्टमेंट मैनेजमेंट",
+      "headerSubtitle": "रिपोर्टिंग के लिए यूज़र्स को डिपार्टमेंट में ग्रुप करें।",
+      "loading": "लोड हो रहा है…",
+      "newPlaceholder": "नए डिपार्टमेंट का नाम",
+      "create": "बनाएं",
+      "unassigned": "अनअसाइन",
+      "none": "(कोई नहीं)"
+    },
+    "roles": {
+      "title": "रोल्स",
+      "subtitle": "रोल और उनकी परमिशन मैनेज करें।",
+      "headerTitle": "रोल मैनेजमेंट",
+      "headerSubtitle": "रोल बनाएं और परमिशन टॉगल करें।",
+      "loading": "लोड हो रहा है…",
+      "newPlaceholder": "नए रोल का नाम (जैसे Team Lead)",
+      "createRole": "रोल बनाएं",
+      "table": {
+        "role": "रोल",
+        "slug": "स्लग",
+        "permissions": "परमिशन",
+        "noRoles": "अभी कोई रोल परिभाषित नहीं है।"
+      },
+      "toasts": {
+        "created": "रोल बना",
+        "createError": "रोल नहीं बन पाया",
+        "updatedPerms": "रोल परमिशन अपडेट हुई",
+        "updatePermsError": "परमिशन अपडेट नहीं हो पाई"
+      }
+    },
+    "aiConfig": {
+      "title": "एआई कॉन्फ़िग",
+      "subtitle": "ट्रैकर स्ट्रक्चर और एआई बिहेवियर कंट्रोल करें।",
+      "questionsHeaderTitle": "ट्रैकर क्वेश्चन",
+      "questionsHeaderSubtitle": "वो प्रश्न तय करें जो कर्मचारी रोज़ भरते हैं।",
+      "newQuestionEnPlaceholder": "प्रश्न (अंग्रेज़ी)…",
+      "newQuestionHiPlaceholder": "प्रश्न (हिंदी)…",
+      "add": "जोड़ें",
+      "deleteConfirm": "क्या आप सच में यह प्रश्न हटाना चाहते हैं?",
+      "noQuestions": "अभी कोई प्रश्न नहीं है।",
+      "templateHeaderTitle": "ट्रैकर टेम्पलेट",
+      "templateHeaderSubtitle": "जवाबों को ट्रैकर एंट्री में कैसे बदला जाए।",
+      "templateSave": "सेव",
+      "templatePlaceholder": "Completed:\\n{{q1}}\\n\\nBlockers:\\n{{q2}}\\n\\nTime Spent:\\n{{q3}}\\n\\nNext Plan:\\n{{q4}}",
+      "behaviorHeaderTitle": "बेसिक एआई बिहेवियर",
+      "behaviorHeaderSubtitle": "टोन और समरी स्टाइल एडजस्ट करें।",
+      "behaviorSave": "सेव",
+      "toneLabel": "टोन",
+      "summaryStyleLabel": "समरी स्टाइल",
+      "toneOptions": {
+        "formal": "formal",
+        "informal": "informal"
+      },
+      "summaryStyleOptions": {
+        "concise": "concise",
+        "detailed": "detailed",
+        "bullet": "bullet"
+      }
+    }
+  },
+  "tracker": {
+    "pageTitle": "डेली ट्रैकर",
+    "pageSubtitle": "अपना डेली अपडेट सबमिट करें और ट्रैकर हिस्ट्री देखें।",
+    "submit": "डेली अपडेट सबमिट करें",
+    "loadError": "ट्रैकर लोड नहीं हो सके।"
+  },
+  "login": {
+    "title": "लॉगिन",
+    "email": "ईमेल",
+    "password": "पासवर्ड",
+    "demoAdmin": "एडमिन डेमो",
+    "demoManager": "मैनेजर डेमो",
+    "demoEmployee": "कर्मचारी डेमो",
+    "signingIn": "साइन इन हो रहा है...",
+    "signIn": "साइन इन",
+    "loginFailed": "लॉगिन असफल"
+  },
+  "common": {
+    "loading": "लोड हो रहा है…",
+    "close": "बंद करें",
+    "send": "भेजें",
+    "unnamed": "बिना नाम"
+  },
+  "employee": {
+    "dashboard": {
+      "title": "वर्क कंट्रोल सेंटर",
+      "subtitle": "आपके ट्रैकर, टास्क और AI इनसाइट्स एक जगह।",
+      "ellipsis": "…",
+      "totalTrackers": "कुल ट्रैकर",
+      "latestSubmissions": "आपकी हाल की सबमिशन",
+      "productivity": "प्रोडक्टिविटी",
+      "fromRules": "रूल-बेस्ड विश्लेषण से",
+      "prodLow": "कम",
+      "prodMedium": "मध्यम",
+      "prodHigh": "उच्च",
+      "tasksPending": "लंबित टास्क",
+      "pending": "लंबित",
+      "clear": "क्लियर",
+      "assignedToYou": "आपको असाइन",
+      "alertsTitle": "अलर्ट",
+      "alertsSubtitle": "आज क्या ठीक करें",
+      "noAlerts": "कोई एक्टिव अलर्ट नहीं।",
+      "quickTitle": "क्विक एक्शन",
+      "quickSubtitle": "डेली अपडेट के शॉर्टकट",
+      "addTracker": "ट्रैकर जोड़ें",
+      "transcribing": "ट्रांसक्राइब हो रहा है…",
+      "voiceQueued": "वॉइस क्यू में",
+      "speakTracker": "बोलकर ट्रैकर",
+      "askAI": "AI से पूछें",
+      "voiceError": "वॉइस अपलोड असफल। दोबारा कोशिश करें।",
+      "aiInsightsTitle": "AI इनसाइट्स",
+      "aiInsightsSubtitle": "आपके लेटेस्ट ट्रैकर से हाइलाइट",
+      "submitForInsights": "AI इनसाइट्स के लिए ट्रैकर सबमिट करें।",
+      "noAiReport": "अभी कोई AI रिपोर्ट नहीं।",
+      "blockers": "ब्लॉकर",
+      "suggestions": "सुझाव",
+      "suggestionNoBlocker": "मोमेंटम बनाए रखें: ब्लॉकर जल्दी लॉग करें और छोटे टास्क बैच करें।",
+      "suggestionB1": "टॉप ब्लॉकर चुनें और जल्दी मदद मांगें।",
+      "suggestionB2": "हर ब्लॉकर के लिए छोटा एक्शन आइटम जोड़ें।",
+      "myTasksTitle": "मेरे टास्क",
+      "myTasksSubtitle": "जो आपको पूरा करना है",
+      "noTasks": "अभी कोई टास्क असाइन नहीं।",
+      "assignedBy": "असाइन किया",
+      "viewTracker": "ट्रैकर देखें",
+      "statusOpen": "स्टेटस:",
+      "openThread": "थ्रेड खोलें",
+      "recentTitle": "हाल के ट्रैकर",
+      "recentSubtitle": "लेटेस्ट 5 सबमिशन",
+      "chatCardTitle": "अपने काम के बारे में AI से पूछें",
+      "chatCardSubtitle": "ब्लॉकर, लक्ष्य और अगले कदम पर फीडबैक",
+      "chatPlaceholder": "अपने काम के बारे में पूछें",
+      "goToChat": "चैट पर जाएं",
+      "chatTip": "टिप: बेहतर सुझाव के लिए ब्लॉकर, लक्ष्य और डेडलाइन बताएं।",
+      "relatedTracker": "संबंधित ट्रैकर"
+    },
+    "recentTrackers": {
+      "title": "हाल के ट्रैकर",
+      "empty": "अभी कोई ट्रैकर नहीं।",
+      "submitFirst": "पहला अपडेट सबमिट करें →",
+      "viewAll": "सभी देखें →",
+      "openThread": "थ्रेड खोलें"
+    },
+    "trackerHistory": {
+      "title": "ट्रैकर हिस्ट्री",
+      "empty": "अभी कोई ट्रैकर नहीं। ऊपर पहला अपडेट सबमिट करें।",
+      "showing": "लेटेस्ट {{max}} में से {{total}} दिखा रहे हैं"
+    },
+    "trackerForm": {
+      "loadQuestionsError": "ट्रैकर प्रश्न लोड नहीं हो सके।",
+      "answerAll": "कृपया सभी ज़रूरी प्रश्नों के जवाब दें।",
+      "answerRequired": "कृपया ज़रूरी प्रश्नों के जवाब दें।",
+      "minWords": "कृपया कुछ शब्द लिखें।",
+      "yourManager": "आपके मैनेजर",
+      "alreadySubmitted": "पहले ही {{manager}} के साथ सबमिट हो चुका",
+      "submittedOk": "ट्रैकर सफलतापूर्वक सबमिट हुआ",
+      "submitFailed": "सबमिट नहीं हो सका। दोबारा कोशिश करें।",
+      "submitDailyWork": "डेली वर्क सबमिट करें",
+      "questionsTitle": "ट्रैकर प्रश्न",
+      "questionsHint": "एक-एक करके जवाब दें। आगे के लिए Next दबाएं।",
+      "questionOf": "प्रश्न {{current}} / {{total}}",
+      "back": "पीछे",
+      "next": "आगे",
+      "required": "ज़रूरी",
+      "tipKeys": "टिप: नंबर के लिए Enter = आगे। टेक्स्ट के लिए Ctrl/Cmd+Enter = आगे।",
+      "preview": "प्रीव्यू",
+      "noQuestionsTitle": "कोई ट्रैकर प्रश्न कॉन्फ़िगर नहीं",
+      "noQuestionsHint": "एडमिन से कहें कि",
+      "aiConfig": "AI Config",
+      "attachments": "अटैचमेंट (ऑप्शनल)",
+      "chooseFiles": "फ़ाइल चुनें",
+      "sharing": "शेयरिंग",
+      "sharingHint": "आपका मैनेजर हमेशा आपके ट्रैकर देख सकता है। नीचे अन्य लोगों के साथ भी शेयर कर सकते हैं।",
+      "shareWith": "विशिष्ट लोगों के साथ शेयर",
+      "selectPeople": "शेयर करने के लिए लोग चुनें…",
+      "selectedCount": "{{count}} चुने गए",
+      "managerAlways": "तुरंत मैनेजर (हमेशा शेयर)",
+      "noUsersFound": "कोई यूज़र नहीं मिला।",
+      "submitting": "सबमिट हो रहा है…",
+      "completeToSubmit": "सबमिट के लिए प्रश्न पूरे करें",
+      "answerRequiredBtn": "ज़रूरी प्रश्नों के जवाब दें"
+    },
+    "chat": {
+      "pageTitle": "AI चैट",
+      "pageSubtitle": "अपने काम, प्रोडक्टिविटी और ब्लॉकर के बारे में AI से पूछें।",
+      "emptyHint": "काम का इतिहास, प्रोडक्टिविटी या ब्लॉकर के बारे में पूछें।",
+      "thinking": "सोच रहा है…",
+      "typeMessage": "संदेश लिखें…"
+    },
+    "analytics": {
+      "title": "एनालिटिक्स",
+      "subtitle": "प्रोडक्टिविटी, सबमिशन और ब्लॉकर पहचान।",
+      "loadError": "एनालिटिक्स लोड नहीं हो सका।",
+      "overview": "प्रोडक्टिविटी ओवरव्यू",
+      "thisMonth": "यह महीना",
+      "mySubmissions": "मेरी सबमिशन",
+      "myProductivity": "मेरी प्रोडक्टिविटी",
+      "teamSubmissions": "टीम सबमिशन",
+      "blockers": "ब्लॉकर",
+      "chartNoData": "चुनी अवधि के लिए कोई डेटा नहीं",
+      "chartSubmissions": "सबमिशन",
+      "chartBlockers": "ब्लॉकर"
+    }
+  }
+}
+
