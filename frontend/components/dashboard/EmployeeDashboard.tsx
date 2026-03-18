@@ -265,81 +265,85 @@ export function EmployeeDashboard() {
             title={t("employee.dashboard.myTasksTitle")}
             subtitle={t("employee.dashboard.myTasksSubtitle")}
           />
-        {loadingTasks ? (
-          <div className="space-y-2">
-            {[1, 2, 3].map((i) => (
-              <div key={i} className="h-12 animate-pulse rounded bg-card" />
-            ))}
-          </div>
-        ) : (tasks?.length ?? 0) === 0 ? (
-          <p className="text-sm text-muted">{t("employee.dashboard.noTasks")}</p>
-        ) : (
-          <ul className="space-y-2">
-            {tasks!.slice(0, 8).map((task) => (
-              <li
-                key={task.id}
-                className="rounded-lg border border-border bg-background/40 px-3 py-2"
-              >
-                <div className="flex items-start justify-between gap-2">
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-medium text-text">{task.title}</p>
-                    {task.description && (
-                      <p className="mt-0.5 line-clamp-2 text-xs text-muted">
-                        {task.description}
-                      </p>
-                    )}
-                    <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
-                      <span>
-                        {t("employee.dashboard.assignedBy")}{" "}
-                        <span className="text-text">
-                          {task.createdByUser?.name ?? task.createdByUser?.email ?? "—"}
-                        </span>
-                      </span>
-                      {task.trackerId ? (
-                        <>
-                          <span className="text-muted">•</span>
-                          <button
-                            type="button"
-                            className="text-primary hover:underline"
-                            onClick={() => setOpenTrackerId(task.trackerId!)}
+          <div className="max-h-[520px] overflow-y-auto pr-1">
+            {loadingTasks ? (
+              <div className="space-y-2">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="h-12 animate-pulse rounded bg-card" />
+                ))}
+              </div>
+            ) : (tasks?.length ?? 0) === 0 ? (
+              <p className="text-sm text-muted">{t("employee.dashboard.noTasks")}</p>
+            ) : (
+              <ul className="space-y-2">
+                {tasks!.slice(0, 12).map((task) => (
+                  <li
+                    key={task.id}
+                    className="rounded-lg border border-border bg-background/40 px-3 py-2"
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div className="min-w-0">
+                        <p className="truncate text-sm font-medium text-text">{task.title}</p>
+                        {task.description && (
+                          <p className="mt-0.5 line-clamp-2 text-xs text-muted">
+                            {task.description}
+                          </p>
+                        )}
+                        <div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-muted">
+                          <span>
+                            {t("employee.dashboard.assignedBy")}{" "}
+                            <span className="text-text">
+                              {task.createdByUser?.name ?? task.createdByUser?.email ?? "—"}
+                            </span>
+                          </span>
+                          {task.trackerId ? (
+                            <>
+                              <span className="text-muted">•</span>
+                              <button
+                                type="button"
+                                className="text-primary hover:underline"
+                                onClick={() => setOpenTrackerId(task.trackerId!)}
+                              >
+                                {t("employee.dashboard.viewTracker")}
+                              </button>
+                            </>
+                          ) : null}
+                        </div>
+                      </div>
+                      <div className="shrink-0 text-right text-xs text-muted">
+                        <div className="flex items-center justify-end gap-2">
+                          <span className="text-xs text-muted">
+                            {t("employee.dashboard.statusOpen")}
+                          </span>
+                          <Badge
+                            tone={
+                              String(task.status).toUpperCase() === "OPEN" ? "pending" : "neutral"
+                            }
                           >
-                            {t("employee.dashboard.viewTracker")}
-                          </button>
-                        </>
-                      ) : null}
+                            {String(task.status).toUpperCase()}
+                          </Badge>
+                        </div>
+                        <p className="mt-1">
+                          {task.dueDate ? new Date(task.dueDate).toLocaleDateString() : "—"}
+                        </p>
+                        <div className="mt-2 flex justify-end">
+                          <Link href={`/task/${task.id}`}>
+                            <Button
+                              size="sm"
+                              variant="secondary"
+                              className="border-success/30 text-success hover:bg-success/10"
+                            >
+                              {t("employee.dashboard.openThread")}
+                            </Button>
+                          </Link>
+                        </div>
+                      </div>
                     </div>
-                  </div>
-                  <div className="shrink-0 text-right text-xs text-muted">
-                    <div className="flex items-center justify-end gap-2">
-                      <span className="text-xs text-muted">{t("employee.dashboard.statusOpen")}</span>
-                      <Badge
-                        tone={
-                          String(task.status).toUpperCase() === "OPEN" ? "pending" : "neutral"
-                        }
-                      >
-                        {String(task.status).toUpperCase()}
-                      </Badge>
-                    </div>
-                    <p className="mt-1">
-                      {task.dueDate ? new Date(task.dueDate).toLocaleDateString() : "—"}
-                    </p>
-                    <div className="mt-2 flex justify-end">
-                      <Link href={`/task/${task.id}`}>
-                        <Button
-                          size="sm"
-                          variant="secondary"
-                          className="border-success/30 text-success hover:bg-success/10"
-                        >
-                          {t("employee.dashboard.openThread")}
-                        </Button>
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              </li>
-            ))}
-          </ul>
-        )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </Card>
 
       {/* SECTION 5: RECENT TRACKERS */}

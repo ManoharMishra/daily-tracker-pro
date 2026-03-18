@@ -29,6 +29,15 @@ export async function getMyTasks(): Promise<Task[]> {
   }
 }
 
+export async function getTeamTasks(): Promise<Task[]> {
+  try {
+    const res = await apiClient.get<Envelope<Task[]>>("/tasks/team");
+    return res.data?.data ?? [];
+  } catch (e) {
+    throw e;
+  }
+}
+
 export type CreateTaskPayload = {
   title: string;
   description?: string;

@@ -46,7 +46,17 @@ export default function TaskThreadPage() {
     },
   });
 
+  const setStatus = useMutation({
+    mutationFn: async (status: string) => updateTaskStatus(taskId, status),
+    onSuccess: async () => {
+      await refetchTask();
+    },
+  });
+
   const messages = thread?.messages ?? [];
+  const st = String(task?.status ?? "").toUpperCase();
+  const isAssignee = !!user?.id && task?.assignedToUserId === user.id;
+  const isManager = user?.role === "MANAGER" || user?.role === "ADMIN";
 
   useEffect(() => {
     listRef.current?.scrollTo(0, listRef.current.scrollHeight);
@@ -121,24 +131,63 @@ export default function TaskThreadPage() {
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-xs text-muted">Status:</span>
               <Badge
-                tone={String(task.status).toUpperCase() === "OPEN" ? "pending" : "neutral"}
+                tone={
+                  st === "OPEN"
+                    ? "pending"
+                    : st === "IN_PROGRESS"
+                      ? "info"
+                      : st === "DONE"
+                        ? "success"
+                        : st === "CLOSED"
+                          ? "neutral"
+                          : "neutral"
+                }
               >
-                {String(task.status).toUpperCase()}
+                {st}
               </Badge>
               {task.dueDate ? (
                 <span>Due: {new Date(task.dueDate).toLocaleDateString()}</span>
               ) : (
                 <span>Due: —</span>
               )}
-              {(user?.role === "MANAGER" || user?.role === "ADMIN") &&
-              String(task.status).toUpperCase() !== "CLOSED" ? (
+              {isAssignee && st === "OPEN" ? (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  disabled={setStatus.isPending}
+                  onClick={() => setStatus.mutate("IN_PROGRESS")}
+                >
+                  Start
+                </Button>
+              ) : null}
+              {isAssignee && st === "IN_PROGRESS" ? (
+                <Button
+                  size="sm"
+                  variant="primary"
+                  disabled={setStatus.isPending}
+                  onClick={() => setStatus.mutate("DONE")}
+                >
+                  Mark resolved
+                </Button>
+              ) : null}
+              {isAssignee && st === "DONE" ? (
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  disabled={setStatus.isPending}
+                  onClick={() => setStatus.mutate("OPEN")}
+                >
+                  Reopen
+                </Button>
+              ) : null}
+              {isManager && st !== "CLOSED" ? (
                 <Button
                   size="sm"
                   variant="secondary"
                   disabled={closeTask.isPending}
                   onClick={() => closeTask.mutate()}
                 >
-                  Mark Closed
+                  Mark closed
                 </Button>
               ) : null}
             </div>

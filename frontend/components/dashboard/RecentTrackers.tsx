@@ -57,26 +57,28 @@ export function RecentTrackers({
       <h2 className="mb-3 text-sm font-semibold uppercase tracking-wider text-muted">
         {t("employee.recentTrackers.title")}
       </h2>
-      <ul className="space-y-2">
-        {list.map((tracker) => (
-          <li key={tracker.id}>
-            <Link
-              href={`/tracker/${tracker.id}`}
-              className="block rounded-lg border border-border bg-card px-3 py-2 transition-colors hover:bg-background/60"
-            >
-              <TrackerItem
-                tracker={tracker}
-                maxContentLength={80}
-                statusOverride={
-                  <span className="text-xs font-medium text-success">
-                    {t("employee.recentTrackers.openThread")}
-                  </span>
-                }
-              />
-            </Link>
-          </li>
-        ))}
-      </ul>
+      <div className="max-h-[520px] overflow-y-auto pr-1">
+        <ul className="space-y-2">
+          {list.map((tracker) => (
+            <li key={tracker.id}>
+              <Link
+                href={`/tracker/${tracker.id}`}
+                className="block rounded-lg border border-border bg-card px-3 py-2 transition-colors hover:bg-background/60"
+              >
+                <TrackerItem
+                  tracker={tracker}
+                  maxContentLength={80}
+                  statusOverride={
+                    <span className="text-xs font-medium text-success">
+                      {t("employee.recentTrackers.openThread")}
+                    </span>
+                  }
+                />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
       {trackers.length > maxItems && (
         <Link
           href="/tracker"

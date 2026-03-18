@@ -64,6 +64,36 @@ export class TaskService {
     return tasks.map((t) => this.toResponse(t));
   }
 
+  async listTeamTasks(requesterId: string, role: Role | undefined) {
+    if (role === Role.ADMIN) {
+      const tasks = await this.prisma.task.findMany({
+        orderBy: { createdAt: 'desc' },
+        take: 100,
+        include: {
+          assignedToUser: { select: { id: true, email: true, name: true, managerId: true } },
+          createdByUser: { select: { id: true, email: true, name: true } },
+          tracker: { select: { id: true, authorId: true, date: true, status: true } },
+        },
+      });
+      return tasks.map((t) => this.toResponse(t as any));
+    }
+
+    const subs = await this.userService.getAllSubordinates(requesterId);
+    const tasks = await this.prisma.task.findMany({
+      where: {
+        OR: [{ assignedTo: { in: subs } }, { createdBy: requesterId }],
+      },
+      orderBy: { createdAt: 'desc' },
+      take: 100,
+      include: {
+        assignedToUser: { select: { id: true, email: true, name: true, managerId: true } },
+        createdByUser: { select: { id: true, email: true, name: true } },
+        tracker: { select: { id: true, authorId: true, date: true, status: true } },
+      },
+    });
+    return tasks.map((t) => this.toResponse(t as any));
+  }
+
   async getById(requesterId: string, role: Role | undefined, id: string) {
     const task = await this.prisma.task.findUnique({
       where: { id },
@@ -105,10 +135,20 @@ export class TaskService {
     if (!task) throw new NotFoundException('Task not found');
 
     if (role !== Role.ADMIN) {
+      const isAssignee = task.assignedTo === requesterId;
       const isCreator = task.createdBy === requesterId;
       const subs = await this.userService.getAllSubordinates(requesterId);
       const isManagerOfAssignee = subs.includes(task.assignedTo);
-      if (!isCreator && !isManagerOfAssignee) throw new ForbiddenException('Not allowed');
+      const canSetAnyStatus = isCreator || isManagerOfAssignee;
+      if (!canSetAnyStatus && !isAssignee) {
+        throw new ForbiddenException('Not allowed');
+      }
+      if (isAssignee && !canSetAnyStatus) {
+        const assigneeAllowed = new Set(['OPEN', 'IN_PROGRESS', 'DONE']);
+        if (!assigneeAllowed.has(next)) {
+          throw new ForbiddenException('Assignees may only set status to OPEN, IN_PROGRESS, or DONE');
+        }
+      }
     }
 
     const updated = await this.prisma.task.update({

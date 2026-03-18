@@ -18,6 +18,7 @@ import { Card, CardHeader } from "@components/ui/Card";
 import { Button } from "@components/ui/Button";
 import { Badge } from "@components/ui/Badge";
 import { useTranslation } from "react-i18next";
+import { TeamTaskList } from "@components/manager/TeamTaskList";
 
 function toISODate(d: Date) {
   return d.toISOString().slice(0, 10);
@@ -53,6 +54,8 @@ export function ManagerDashboard() {
   const { data: teamAlerts } = useQuery({
     queryKey: ["manager", "alerts", "team"],
     queryFn: getTeamAlerts,
+    refetchInterval: 30_000,
+    refetchOnWindowFocus: true,
   });
 
   const { data: teamAnalytics } = useQuery({
@@ -367,6 +370,15 @@ export function ManagerDashboard() {
               })}
             </div>
           )}
+        </Card>
+      </section>
+
+      <section>
+        <Card className="p-6">
+          <CardHeader title="Team tasks" subtitle="Tasks across your team" />
+          <div className="mt-3">
+            <TeamTaskList />
+          </div>
         </Card>
       </section>
 

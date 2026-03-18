@@ -31,6 +31,7 @@ export default function TrackerPage() {
   const handleSubmitSuccess = () => {
     queryClient.invalidateQueries({ queryKey: ["tracker", "submissions"] });
     queryClient.invalidateQueries({ queryKey: ["dashboard"] });
+    queryClient.invalidateQueries({ queryKey: ["dashboard", "alerts", "my"] });
   };
 
   return (

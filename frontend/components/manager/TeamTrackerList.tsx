@@ -29,6 +29,8 @@ export function TeamTrackerList() {
   const { data, isLoading, error } = useQuery({
     queryKey: ["manager", "submissions"],
     queryFn: () => listSubmissions({ page: 1, pageSize: 20 }),
+    refetchInterval: 30_000,
+    refetchOnWindowFocus: true,
   });
 
   const items = (data?.items ?? []) as Tracker[];

@@ -48,6 +48,15 @@ export class TaskController {
   }
 
   @UseGuards(JwtAuthGuard, RolesGuard)
+  @Roles(Role.MANAGER, Role.ADMIN)
+  @Get('team')
+  getTeam(@Req() req: AuthRequest) {
+    const userId = req.user?.userId as string;
+    const role = req.user?.role;
+    return this.taskService.listTeamTasks(userId, role);
+  }
+
+  @UseGuards(JwtAuthGuard, RolesGuard)
   @Roles(Role.EMPLOYEE, Role.MANAGER, Role.ADMIN)
   @Get(':id')
   getById(@Req() req: AuthRequest, @Param('id') id: string) {
